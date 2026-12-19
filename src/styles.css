@@ -1105,6 +1105,10 @@ h1 {
   white-space: nowrap;
 }
 
+.station-header h1 {
+  white-space: normal;
+}
+
 h1 span {
   display: inline;
 }
@@ -1280,6 +1284,41 @@ h2 {
   font-size: 1.1rem;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+@font-face {
+  font-family: "Shasvin Orbit";
+  src: url("./shasvin-orbit-v2.ttf?v=orbit-5") format("truetype");
+  font-display: swap;
+}
+
+.language-choice {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 1.8rem 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #101a17;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+body.archive-site[data-language="shasvin"] {
+  font-family: "Shasvin Orbit", sans-serif;
+}
+
+body.archive-site[data-language="shasvin"] * {
+  font-family: "Shasvin Orbit", sans-serif !important;
+}
+
+body.archive-site[data-language="shasvin"] .status-panel {
+  font-size: 0.78rem;
+}
+
+body.archive-site[data-language="shasvin"] .language-choice {
+  font-family: "Shasvin Orbit", sans-serif;
+  font-size: 0.78rem;
 }
 
 .status-detail {
@@ -2152,10 +2191,6 @@ button.catalog-row {
     line-height: 1;
     white-space: normal;
     overflow-wrap: anywhere;
-  }
-
-  h1 span {
-    display: block;
   }
 
   h2 {

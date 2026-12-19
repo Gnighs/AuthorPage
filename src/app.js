@@ -114,8 +114,18 @@ function renderSummary() {
     const isActive = button.dataset.summaryView === activeSummaryView;
     button.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
-  const items = activeSummaryView === "files" ? getFileReportItems() : stationStatusItems;
-  statusPanel.replaceChildren(...items.map(renderStatusItem));
+  if (activeSummaryView === "station") {
+    const items = stationStatusItems.slice(0, 2).map(renderStatusItem);
+    const language = document.createElement("div");
+    language.innerHTML = '<span class="status-label">Interface Language</span><label class="language-choice visually-hidden" for="interface-language">Interface language</label><select id="interface-language" class="language-choice" aria-label="Interface language"><option value="english">Anserium English</option><option value="shasvin">Standard Shasvin</option></select>';
+    language.querySelector("select").value = document.body.dataset.language || "english";
+    statusPanel.replaceChildren(...items, language);
+    language.querySelector("select").addEventListener("change", (event) => {
+      document.body.dataset.language = event.target.value;
+    });
+  } else {
+    statusPanel.replaceChildren(...getFileReportItems().map(renderStatusItem));
+  }
 }
 
 function normalizeHash(hash) {
