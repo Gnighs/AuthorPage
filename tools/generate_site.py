@@ -427,6 +427,16 @@ def normalize_file(
         if relative_path
         else ""
     )
+    shasvin_path = raw_file.get("shasvinPath")
+    alternate = {}
+    if shasvin_path:
+        if not (index_dir / shasvin_path).is_file():
+            raise SystemExit(f"Missing Shasvin PDF '{shasvin_path}' in {source}.")
+        alternate["shasvin"] = {
+            "path": "/".join([DOCUMENTS_PUBLIC_PATH, *path_parts, shasvin_path]),
+            "href": href_for(path_parts, shasvin_path) if is_available else "",
+        }
+
     full_archive_id = f"{index_archive_id}-{record_id}"
     if full_archive_id in used_file_archive_ids:
         raise SystemExit(
@@ -439,6 +449,7 @@ def normalize_file(
         "archiveId": full_archive_id,
         "title": title,
         "path": document_path,
+        **alternate,
         "href": href_for(path_parts, relative_path) if is_available else "",
         "status": status,
         "className": details["className"],
@@ -964,10 +975,10 @@ def archive_page_template():
         'href="./icons/favicon-32x32.png"': 'href="/oasl9/icons/favicon-32x32.png"',
         'href="./icons/apple-touch-icon.png"': 'href="/oasl9/icons/apple-touch-icon.png"',
         'href="./site.webmanifest"': 'href="/oasl9/site.webmanifest"',
-        'href="../src/styles.css"': 'href="/src/styles.css"',
+        'href="../src/styles.css': 'href="/src/styles.css',
         'src="../src/clean-url.js"': 'src="/src/clean-url.js"',
-        'src="../src/archive-manifest.js"': 'src="/src/archive-manifest.js"',
-        'src="../src/app.js"': 'src="/src/app.js"',
+        'src="../src/archive-manifest.js': 'src="/src/archive-manifest.js',
+        'src="../src/app.js': 'src="/src/app.js',
         'href="../index.html"': 'href="/"',
         'href="../books/index.html"': 'href="/books/"',
         'href="../about/index.html"': 'href="/about/"',

@@ -1,6 +1,6 @@
 window.archiveManifest = {
   "station": "Orbital Archive Station L-9",
-  "generatedAt": "2026-10-11T23:56:11.629320+00:00",
+  "generatedAt": "2026-12-21T13:51:44.483191+00:00",
   "root": {
     "id": "archive",
     "archiveId": "L9",
@@ -76,6 +76,10 @@ window.archiveManifest = {
                     "archiveId": "L9-COLO-AR29G-LANG-882-J",
                     "title": "Shasvin Reference Grammar",
                     "path": "oasl9/documents/colonial-records/AR-29G/languages/Shasvin_Reference_Grammar.pdf",
+                    "shasvin": {
+                      "path": "oasl9/documents/colonial-records/AR-29G/languages/Shasvin_Reference_Grammar_shasvin.pdf",
+                      "href": "/oasl9/documents/colonial-records/AR-29G/languages/Shasvin_Reference_Grammar_shasvin.pdf"
+                    },
                     "href": "/oasl9/documents/colonial-records/AR-29G/languages/Shasvin_Reference_Grammar.pdf",
                     "status": "Cleared",
                     "className": "cleared",
@@ -88,6 +92,10 @@ window.archiveManifest = {
                     "archiveId": "L9-COLO-AR29G-LANG-457-I",
                     "title": "Kupina Hala Reference Grammar",
                     "path": "oasl9/documents/colonial-records/AR-29G/languages/Kupina_Hala_Reference_Grammar.pdf",
+                    "shasvin": {
+                      "path": "oasl9/documents/colonial-records/AR-29G/languages/Kupina_Hala_Reference_Grammar_shasvin.pdf",
+                      "href": ""
+                    },
                     "href": "",
                     "status": "InProgress",
                     "className": "in-progress",
@@ -123,6 +131,10 @@ window.archiveManifest = {
                     "archiveId": "L9-COLO-AR29G-BIOL-311-T",
                     "title": "<i>Thalassogigantia insuliformis</i>",
                     "path": "oasl9/documents/colonial-records/AR-29G/biology/Tanayu_Monograph.pdf",
+                    "shasvin": {
+                      "path": "oasl9/documents/colonial-records/AR-29G/biology/Tanayu_Monograph_shasvin.pdf",
+                      "href": "/oasl9/documents/colonial-records/AR-29G/biology/Tanayu_Monograph_shasvin.pdf"
+                    },
                     "href": "/oasl9/documents/colonial-records/AR-29G/biology/Tanayu_Monograph.pdf",
                     "status": "Cleared",
                     "className": "cleared",

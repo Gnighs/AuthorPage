@@ -33,6 +33,14 @@ const minPdfZoom = 0.5;
 const maxPdfZoom = 3;
 const pdfZoomStep = 0.1;
 const pdfRenderStatusDelay = 1200;
+const languageKey = "oasl9-language";
+try {
+  if (sessionStorage.getItem(languageKey) === "shasvin") {
+    document.body.dataset.language = "shasvin";
+  }
+} catch {
+  // Storage may be disabled when browsing local files.
+}
 let activeSummaryView = "station";
 let activePdfViewerId = 0;
 let pdfRenderSequence = 0;
@@ -41,7 +49,7 @@ let pdfJsLoadPromise = null;
 const stationStatusItems = [
   { label: "Archival Integrity", value: "Moderate" },
   { label: "Clearance", value: "Public-ish" },
-  { label: "Interface Language", value: "Standard Shasvin" }
+  { label: "Archive Language", value: "Standard Shasvin" }
 ];
 
 const fileStatusItems = [
@@ -117,11 +125,20 @@ function renderSummary() {
   if (activeSummaryView === "station") {
     const items = stationStatusItems.slice(0, 2).map(renderStatusItem);
     const language = document.createElement("div");
-    language.innerHTML = '<span class="status-label">Interface Language</span><label class="language-choice visually-hidden" for="interface-language">Interface language</label><select id="interface-language" class="language-choice" aria-label="Interface language"><option value="english">Anserium English</option><option value="shasvin">Standard Shasvin</option></select>';
+    language.innerHTML = '<span class="status-label">Archive Language</span><label class="language-choice visually-hidden" for="interface-language">Archive language</label><select id="interface-language" class="language-choice" aria-label="Archive language"><option value="english">Anserium English</option><option value="shasvin">Standard Shasvin</option></select>';
     language.querySelector("select").value = document.body.dataset.language || "english";
     statusPanel.replaceChildren(...items, language);
     language.querySelector("select").addEventListener("change", (event) => {
-      document.body.dataset.language = event.target.value;
+      const nextLanguage = event.target.value;
+      if (nextLanguage === (document.body.dataset.language || "english")) return;
+      document.body.dataset.language = nextLanguage;
+      try {
+        sessionStorage.setItem(languageKey, nextLanguage);
+      } catch {
+        // The current page still works without storage.
+      }
+      const route = getRoute();
+      if (route.document?.shasvin) renderDocuments(route);
     });
   } else {
     statusPanel.replaceChildren(...getFileReportItems().map(renderStatusItem));
@@ -261,6 +278,9 @@ function itemAction(item) {
 }
 
 function directFileHref(file) {
+  if (document.body.dataset.language === "shasvin" && file.shasvin) {
+    file = file.shasvin;
+  }
   if (!localFileProtocol) return file.href || `/${file.path}`;
   const prefix = window.location.pathname.includes("/src/")
     ? "../"
@@ -611,7 +631,9 @@ async function renderPdfPages(pdfjs, pdf, article, pages, viewerId, renderVersio
 
   const minimumOutputScale = mobileViewport.matches ? mobilePdfOutputScale : 1.5;
   const outputScale = Math.min(Math.max(window.devicePixelRatio || 1, minimumOutputScale), maxPdfOutputScale);
-  const nextPages = document.createDocumentFragment();
+  // Show the first page immediately on open or language change.
+  // Keep the existing pages visible during zoom and resize.
+  const nextPages = pages.hasChildNodes() ? document.createDocumentFragment() : pages;
 
   for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
     if (!pdfViewerIsActive(viewerId, article) || renderVersion !== article.dataset.renderVersion) return;
@@ -644,7 +666,6 @@ async function renderPdfPages(pdfjs, pdf, article, pages, viewerId, renderVersio
     textLayer.style.height = `${Math.floor(viewport.height)}px`;
 
     pageShell.append(canvas, textLayer);
-    nextPages.append(pageShell);
 
     await page.render({
       canvasContext: context,
@@ -663,9 +684,10 @@ async function renderPdfPages(pdfjs, pdf, article, pages, viewerId, renderVersio
       textDivs: []
     }).promise;
     if (!pdfViewerIsActive(viewerId, article) || renderVersion !== article.dataset.renderVersion) return;
+    nextPages.append(pageShell);
   }
 
-  pages.replaceChildren(nextPages);
+  if (nextPages !== pages) pages.replaceChildren(nextPages);
 }
 
 async function renderPdfViewer(file, article, pages, status, controls) {

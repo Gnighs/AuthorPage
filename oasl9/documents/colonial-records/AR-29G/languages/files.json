@@ -3,12 +3,14 @@
   "items": [
     {
       "path": "Shasvin_Reference_Grammar.pdf",
+      "shasvinPath": "Shasvin_Reference_Grammar_shasvin.pdf",
       "title": "Shasvin Reference Grammar",
       "id": "882-J",
       "status": "Cleared"
     },
     {
       "path": "Kupina_Hala_Reference_Grammar.pdf",
+      "shasvinPath": "Kupina_Hala_Reference_Grammar_shasvin.pdf",
       "title": "Kupina Hala Reference Grammar",
       "id": "457-I",
       "status": "InProgress"
