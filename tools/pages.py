@@ -1,7 +1,7 @@
 import re
 from html import escape
 
-from common import SITE_URL, TEMPLATES
+from common import BOOK_TEMPLATES, SITE_URL, TEMPLATES
 
 
 def relative_book_asset(path):
@@ -70,7 +70,7 @@ def book_detail_page(book):
         else ""
     )
 
-    template = (TEMPLATES / "author/book-detail.html").read_text()
+    template = (BOOK_TEMPLATES / "book-detail.html").read_text()
     return template.format(
         meta_title=meta_title, description=description, canonical_url=canonical_url,
         og_image=og_image, title=title, series=series, cover_src=cover_src,
@@ -83,18 +83,18 @@ def render_page(html, route):
     error = route == "404.html"
     root = "/" if error else "../" * route.count("/") or "./"
     if "{{metadata}}" in html:
-        metadata = (TEMPLATES / "author/metadata.html").read_text().strip()
+        metadata = (TEMPLATES / "metadata.html").read_text().strip()
         html = html.replace("{{metadata}}", metadata.format(
             title=re.search(r"<title>(.*?)</title>", html)[1],
             description=re.search(r'<meta name="description" content="([^"]*)"', html)[1],
             site=SITE_URL, url=SITE_URL + "/" + route.removesuffix("index.html"),
         ))
     styles = ["assets/css/base.css"]
-    if section != "oasl9":
+    if section != "oasl9" and not error:
         styles.append("assets/css/author.css")
     if section in ("index.html", "books"):
         styles.append("books/assets/css/books.css")
-    if section == "oasl9" or error:
+    if section == "oasl9":
         styles.extend(["oasl9/assets/css/archive.css", "oasl9/assets/css/viewer.css"])
     links = "\n    ".join(f'<link rel="stylesheet" href="{root}{path}">' for path in styles)
     html = html.replace("{{styles}}", links)
@@ -102,7 +102,7 @@ def render_page(html, route):
         token = "{{" + part + "}}"
         if token not in html:
             continue
-        fragment = (TEMPLATES / f"author/{part}.html").read_text().strip()
+        fragment = (TEMPLATES / f"{part}.html").read_text().strip()
         fragment = fragment.replace("{{root}}", root)
         if error:
             fragment = fragment.replace("index.html", "")
@@ -123,3 +123,25 @@ def write_archive_routes(directory, routes):
         path = directory.joinpath(*route, "index.html")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html)
+
+
+def fallback_links(books, archive):
+    """Provide usable destinations even when the JS catalogues cannot render."""
+    def documents(node):
+        for doc in node.get("documents", []):
+            if doc["isAvailable"]:
+                yield doc["href"], re.sub(r"<[^>]*>", "", doc["title"])
+        for child in node.get("items", []):
+            if child["isAccessible"]:
+                yield from documents(child)
+
+    def group(title, links):
+        items = "".join(
+            f'<li><a href="{escape(url)}">{escape(label)}</a></li>'
+            for url, label in links
+        )
+        return f"<h2>{title}</h2><ul>{items}</ul>" if items else ""
+
+    titles = ((f"/books/{book['slug']}/", book["title"])
+              for book in books["items"] if book["hasDetailPage"])
+    return group("Books", titles) + group("OAS L-9 documents (PDF)", documents(archive["root"]))

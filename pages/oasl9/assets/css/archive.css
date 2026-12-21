@@ -334,19 +334,19 @@
   font-size: 0.95rem;
 }
 
-body.archive-site[data-language="shasvin"] {
+body.archive-site:not(.archive-error)[data-language="shasvin"] {
   font-family: "Shasvin Orbit", sans-serif;
 }
 
-body.archive-site[data-language="shasvin"] * {
+body.archive-site:not(.archive-error)[data-language="shasvin"] * {
   font-family: "Shasvin Orbit", sans-serif !important;
 }
 
-body.archive-site[data-language="shasvin"] .status-panel {
+body.archive-site:not(.archive-error)[data-language="shasvin"] .status-panel {
   font-size: 0.78rem;
 }
 
-body.archive-site[data-language="shasvin"] .language-choice {
+body.archive-site:not(.archive-error)[data-language="shasvin"] .language-choice {
   font-family: "Shasvin Orbit", sans-serif;
   font-size: 0.78rem;
 }

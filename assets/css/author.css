@@ -308,8 +308,7 @@ body.author-site {
   gap: 22px;
 }
 
-.author-not-found,
-.archive-not-found {
+[data-author-404] {
   display: contents;
 }
 

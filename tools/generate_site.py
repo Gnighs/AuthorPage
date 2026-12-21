@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a complete static site in a temporary directory, then publish to dist."""
 import argparse
+import json
 import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,17 +11,26 @@ from tempfile import TemporaryDirectory
 from archive import archive_routes, build_manifest
 from books import build_books_manifest
 from common import ROOT, write_js_manifest
-from pages import book_detail_page, render_page, write_archive_routes
+from pages import book_detail_page, fallback_links, render_page, write_archive_routes
 from validation import validate
 
 DIST = ROOT / "dist"
 
 
 def build(site):
-    shutil.copytree(ROOT / "pages", site)
-    shutil.copytree(ROOT / "assets", site / "assets")
-    for name in ("index.html", "404.html", "CNAME", ".nojekyll", "favicon.ico", "site.webmanifest"):
-        shutil.copy2(ROOT / name, site / name)
+    exclude_templates = shutil.ignore_patterns("templates")
+    shutil.copytree(ROOT / "pages", site, ignore=exclude_templates)
+    shutil.copytree(ROOT / "assets", site / "assets", ignore=exclude_templates)
+    # Publish special pages and site metadata at their original root URLs.
+    for section, output in (("home", "index.html"), ("404", "404.html")):
+        directory = site / section
+        (directory / "index.html").rename(site / output)
+        if not any(directory.iterdir()):
+            directory.rmdir()
+    for name in ("CNAME", "site.webmanifest", "icons/favicon.ico"):
+        source = site / "assets" / name
+        source.rename(site / source.name)
+    (site / ".nojekyll").write_text("\n")
 
     # Keep existing image URLs while grouping their sources with other assets.
     for section, folder in (("", "icons"), ("about", "img"), ("books", "img"), ("oasl9", "icons")):
@@ -39,6 +49,12 @@ def build(site):
             directory = site / "books" / book["slug"]
             directory.mkdir(exist_ok=True)
             (directory / "index.html").write_text(book_detail_page(book))
+    directories = archive_routes(archive["root"], directories_only=True)
+    error_page = site / "404.html"
+    html = error_page.read_text().replace(
+        "{{archive_directories}}", json.dumps(["/".join(parts) for parts in directories])
+    )
+    error_page.write_text(html.replace("{{fallback_links}}", fallback_links(books, archive)))
     for page in site.rglob("*.html"):
         page.write_text(render_page(page.read_text(), page.relative_to(site).as_posix()))
     routes = archive_routes(archive["root"])
@@ -53,6 +69,19 @@ def build(site):
     validate(site, books, archive)
     print(f"Validated {len(books['items'])} books, {len(routes)} archive routes, "
           f"{len(list(site.rglob('*.pdf')))} PDFs and local links.")
+
+
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        content = (Path(self.directory) / "404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(content)
 
 
 def main():
@@ -77,7 +106,7 @@ def main():
             raise
     print("Generated dist/")
     if args.serve:
-        handler = partial(SimpleHTTPRequestHandler, directory=str(DIST))
+        handler = partial(PreviewHandler, directory=str(DIST))
         with ThreadingHTTPServer(("127.0.0.1", 8000), handler) as server:
             print("Preview at http://127.0.0.1:8000/")
             try:

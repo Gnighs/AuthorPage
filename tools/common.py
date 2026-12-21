@@ -2,8 +2,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = ROOT / "templates"
-SITE_URL = "https://" + (ROOT / "CNAME").read_text().strip()
+TEMPLATES = ROOT / "assets/templates"
+BOOK_TEMPLATES = ROOT / "pages/books/assets/templates"
+SITE_URL = "https://" + (ROOT / "assets/CNAME").read_text().strip()
 
 
 def write_json(path, value):

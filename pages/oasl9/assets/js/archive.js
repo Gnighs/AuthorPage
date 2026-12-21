@@ -185,7 +185,7 @@ function resolvePath(path) {
   for (const segment of path) {
     if (node.kind === "index") {
       const document = (node.documents ?? []).find((file) => file.id === segment && file.isAvailable);
-      return document
+      return document && path.length === indexPath.length + 1
         ? { node, ancestors, path: indexPath, document, documentPath: [...indexPath, document.id] }
         : null;
     }
@@ -372,7 +372,13 @@ function renderBreadcrumbs(route) {
 
   backButton.onclick = () => {
     if (route.isUnknown) {
-      navigate([]);
+      const parent = route.path.slice(0, -1);
+      while (parent.length) {
+        const match = resolvePath(parent);
+        if (match && !match.document) break;
+        parent.pop();
+      }
+      navigate(parent);
       return;
     }
     navigate(route.document ? route.path : route.path.slice(0, -1));
@@ -572,6 +578,8 @@ function scrollActiveViewIntoPlace() {
 
 function render() {
   const route = getRoute();
+  document.title = route.isUnknown ? "Unknown Directory or File | OAS L-9" : "Orbital Archive Station L-9";
+  document.body.classList.toggle("archive-error", Boolean(route.isUnknown));
   syncCleanUrl(route);
   renderSummary();
   renderBreadcrumbs(route);

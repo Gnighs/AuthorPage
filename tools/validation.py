@@ -49,7 +49,7 @@ def validate(root, books, archive):
             check("books/index.html", book["slug"] + "/")
     for path in root.rglob("*.html"):
         html = path.read_text()
-        if re.search(r"{{(header|footer|styles|root|metadata)}}", html):
+        if re.search(r"{{(header|footer|styles|root|metadata|archive_directories|fallback_links)}}", html):
             errors.append(f"Unexpanded template in {path}")
         parser = References()
         parser.feed(html)

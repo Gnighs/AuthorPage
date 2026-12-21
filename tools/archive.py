@@ -477,7 +477,7 @@ def build_manifest(documents):
     }
 
 
-def archive_routes(node, path=None):
+def archive_routes(node, path=None, *, directories_only=False):
     if path is None:
         path = []
 
@@ -486,6 +486,8 @@ def archive_routes(node, path=None):
         routes.append(path)
 
     if node.get("kind") == "index":
+        if directories_only:
+            return routes
         routes.extend(
             [*path, document["id"]]
             for document in node.get("documents", [])
@@ -496,5 +498,5 @@ def archive_routes(node, path=None):
     for item in node.get("items", []):
         if not item.get("isAccessible"):
             continue
-        routes.extend(archive_routes(item, [*path, item["id"]]))
+        routes.extend(archive_routes(item, [*path, item["id"]], directories_only=directories_only))
     return routes

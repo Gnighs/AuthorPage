@@ -3,30 +3,50 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="robots" content="noindex">
     <title>Page Not Found | Pau Roca-Pardo</title>
-    <meta name="description" content="The requested page could not be found on Pau Roca-Pardo's website.">
-    {{metadata}}
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
     {{styles}}
+    <noscript>
+      <link rel="stylesheet" href="/assets/css/author.css">
+      <link rel="icon" href="/favicon.ico">
+    </noscript>
     <script>
-      const previewArchive404 = new URLSearchParams(window.location.search).has("archive");
-      if (previewArchive404 || window.location.pathname.replace(/\/+$/, "").startsWith("/oasl9")) {
-        document.documentElement.classList.add("archive-not-found-route");
+      const path = location.pathname;
+      const preview = path === "/404.html" && new URLSearchParams(location.search);
+      const archiveError = /^\/oasl9(?:\/|$)/.test(path) || preview && preview.has("archive");
+      const bookError = !archiveError && (/^\/books\/[^/]+(?:\/index\.html)?\/?$/.test(path)
+        || preview && preview.has("book"));
+
+      function addLink(rel, href) {
+        const link = document.createElement("link");
+        link.rel = rel;
+        link.href = href;
+        document.head.append(link);
+      }
+
+      const root = archiveError ? "/oasl9" : "";
+      addLink("icon", root + "/favicon.ico");
+      addLink("apple-touch-icon", root + "/icons/apple-touch-icon.png");
+      addLink("manifest", root + "/site.webmanifest");
+      addLink("stylesheet", archiveError ? "/oasl9/assets/css/archive.css" : "/assets/css/author.css");
+      if (archiveError) document.title = "Unknown Directory or File | OAS L-9";
+      if (bookError) {
+        document.title = "Book Not Found | Pau Roca-Pardo";
+        addLink("stylesheet", "/books/assets/css/books.css");
       }
     </script>
   </head>
   <body class="author-site not-found-page">
-    <section class="author-not-found" data-author-404>
+    <section data-author-404>
       {{header}}
-
       <main class="author-main">
         <section class="author-page-heading not-found-copy">
           <h1>Page Not Found</h1>
           <p>This page does not exist, or it has moved somewhere that is not publicly indexed.</p>
+          <noscript>
+            <p>With JavaScript off, you can open these books and archive files directly.</p>
+            {{fallback_links}}
+          </noscript>
           <div class="author-actions">
             <a class="primary-link" href="/">Home</a>
             <a class="secondary-link" href="/books/">Books</a>
@@ -35,11 +55,33 @@
           </div>
         </section>
       </main>
-
       {{footer}}
     </section>
 
-    <section class="archive-not-found" data-archive-404 hidden>
+    <template id="book-error">
+      <main class="author-main">
+        <a class="book-back" href="/books/">← Back to cards</a>
+        <article class="book-page">
+          <aside class="book-page-cover" aria-label="Book cover">
+            <img src="/books/img/not-found.svg" alt="Not Found">
+          </aside>
+          <div class="book-page-copy">
+            <span>Error 404</span>
+            <h1>Book Not Found</h1>
+            <div class="book-page-blurb">
+              <p>We couldn’t find this book. The link may be incorrect, or the book may no longer be listed.</p>
+              <p>You can browse the book cards or explore the reading map.</p>
+            </div>
+            <div class="book-page-actions">
+              <a class="secondary-link" href="/books/">View book cards</a>
+              <a class="secondary-link" href="/books/?view=map">View reading map</a>
+            </div>
+          </div>
+        </article>
+      </main>
+    </template>
+
+    <template id="archive-error">
       <div class="scanline" aria-hidden="true"></div>
 
       <header class="archive-site-header">
@@ -77,7 +119,7 @@
 
       <main class="archive-shell">
         <nav class="navigation-bar" aria-label="Archive navigation">
-          <a class="ghost-button" href="/oasl9/">Back</a>
+          <a class="ghost-button" id="archive-back" href="/oasl9/">Back</a>
           <div class="breadcrumbs">
             <a href="/oasl9/">Archive Divisions</a>
             <span class="breadcrumb-separator" aria-hidden="true">/</span>
@@ -110,14 +152,23 @@
         <p>&copy; 2026 Pau Roca-Pardo. All rights reserved.</p>
         <p>All website content, archival documents, and PDF files are original works owned by Pau Roca-Pardo.</p>
       </footer>
-    </section>
+    </template>
 
     <script>
-      const isArchive404 = document.documentElement.classList.contains("archive-not-found-route");
-      if (isArchive404) {
+      if (archiveError) {
         document.body.className = "archive-site not-found-page";
-        document.querySelector("[data-author-404]").hidden = true;
-        document.querySelector("[data-archive-404]").hidden = false;
+        document.body.replaceChildren(document.querySelector("#archive-error").content);
+        const directories = new Set({{archive_directories}});
+        const parts = path.split("/").slice(2).filter(Boolean);
+        if (parts[0] === "documents") parts.shift();
+        while (parts.length && !directories.has(parts.join("/"))) parts.pop();
+        if (parts.length) document.querySelector("#archive-back").href = "/oasl9/" + parts.join("/") + "/";
+      } else if (bookError) {
+        document.querySelector("main").replaceWith(document.querySelector("#book-error").content);
+        document.querySelector('.author-nav a[href="/books/"]').setAttribute("aria-current", "page");
+        const script = document.createElement("script");
+        script.src = "/books/assets/js/book-back.js";
+        document.body.append(script);
       }
     </script>
   </body>
