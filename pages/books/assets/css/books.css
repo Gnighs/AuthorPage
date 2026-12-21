@@ -427,6 +427,24 @@
   max-width: 680px;
 }
 
+.author-main:has(.book-back) {
+  row-gap: 20px;
+}
+
+.book-back {
+  justify-self: start;
+  margin-left: max(0px, (100% - 1196px) / 2);
+  color: var(--author-accent);
+  text-decoration: none;
+}
+
+.book-back:hover,
+.book-back:focus-visible {
+  color: var(--author-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .book-page {
   display: grid;
   grid-template-columns: 280px minmax(0, 860px);
@@ -540,6 +558,10 @@
   .book-page {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .book-back {
+    margin-left: calc(50% - min(90px, 29vw));
   }
 
   .book-page-cover {
