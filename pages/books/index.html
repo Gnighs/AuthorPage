@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Books | Pau Roca-Pardo</title>
+    <meta name="description" content="Books and current projects by Pau Roca-Pardo, including Hiccups Against Godhood and works in progress.">
+    {{metadata}}
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    {{styles}}
+    <script src="../assets/js/clean-url.js" defer></script>
+    <script src="../books/generated/books-manifest.js" defer></script>
+    <script src="../books/assets/js/books.js" defer></script>
+  </head>
+  <body class="author-site">
+    {{header}}
+
+    <main class="author-main">
+      <section class="author-page-heading">
+        <h1>Books</h1>
+        <div class="book-view-tabs" role="tablist" aria-label="Book views">
+          <button id="books-cards-tab" class="book-view-tab" type="button" role="tab" aria-selected="true" aria-controls="book-list">Cards</button>
+          <button id="books-map-tab" class="book-view-tab" type="button" role="tab" aria-selected="false" aria-controls="book-map" tabindex="-1">Map</button>
+        </div>
+      </section>
+
+      <section class="book-list-shell" aria-labelledby="book-list-title">
+        <h2 id="book-list-title" class="visually-hidden">Book List</h2>
+        <div id="book-list" class="book-list" aria-live="polite"></div>
+        <section id="book-map" class="book-map" aria-labelledby="book-map-heading" hidden>
+          <h2 id="book-map-heading" class="visually-hidden">The Anserium Novels</h2>
+          <div class="book-map-canvas"></div>
+          <ul class="book-map-accessible-list visually-hidden"></ul>
+        </section>
+      </section>
+    </main>
+
+    {{footer}}
+  </body>
+</html>

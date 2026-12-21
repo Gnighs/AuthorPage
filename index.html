@@ -4,41 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Official website of Pau Roca-Pardo, author of comic speculative fiction and creator of the OAS L-9 archive.">
-    <link rel="canonical" href="https://paurocapardo.com/">
-    <meta property="og:title" content="Pau Roca-Pardo">
-    <meta property="og:description" content="Official website of Pau Roca-Pardo, author of comic speculative fiction and creator of the OAS L-9 archive.">
-    <meta property="og:url" content="https://paurocapardo.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://paurocapardo.com/icons/logo.png">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Pau Roca-Pardo">
-    <meta name="twitter:description" content="Official website of Pau Roca-Pardo, author of comic speculative fiction and creator of the OAS L-9 archive.">
-    <meta name="twitter:image" content="https://paurocapardo.com/icons/logo.png">
     <title>Pau Roca-Pardo</title>
+    <meta name="description" content="Official website of Pau Roca-Pardo, author of comic speculative fiction and creator of the OAS L-9 archive.">
+    {{metadata}}
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./src/styles.css">
-    <script src="./src/clean-url.js" defer></script>
-    <script src="./src/books-manifest.js" defer></script>
-    <script src="./src/books.js" defer></script>
+    {{styles}}
+    <script src="./assets/js/clean-url.js" defer></script>
+    <script src="./books/generated/books-manifest.js" defer></script>
+    <script src="./books/assets/js/books.js" defer></script>
   </head>
   <body class="author-site">
-    <header class="author-header">
-      <a class="author-name" href="./index.html">
-        <img class="author-logo-mark" src="./icons/logo-green.png" alt="" aria-hidden="true">
-        <span>Pau Roca-Pardo</span>
-      </a>
-      <nav class="author-nav" aria-label="Primary navigation">
-        <a aria-current="page" href="./index.html">Home</a>
-        <a href="./books/index.html">Books</a>
-        <a href="./about/index.html">About</a>
-        <a href="./newsletter/index.html">Newsletter</a>
-        <a href="./oasl9/index.html">OAS L-9</a>
-      </nav>
-    </header>
+    {{header}}
 
     <main class="author-main">
       <section class="author-hero home-hero">
@@ -65,8 +44,6 @@
       </section>
     </main>
 
-    <footer class="author-footer">
-      <p>© 2026 Pau Roca-Pardo. All rights reserved.</p>
-    </footer>
+    {{footer}}
   </body>
 </html>

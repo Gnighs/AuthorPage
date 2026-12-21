@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="{description}">
+    <link rel="canonical" href="{canonical_url}">
+    <meta property="og:title" content="{meta_title}">
+    <meta property="og:description" content="{description}">
+    <meta property="og:url" content="{canonical_url}">
+    <meta property="og:type" content="book">
+    <meta property="og:image" content="{og_image}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{meta_title}">
+    <meta name="twitter:description" content="{description}">
+    <meta name="twitter:image" content="{og_image}">
+    <title>{title} | Pau Roca-Pardo</title>
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    {{{{styles}}}}
+    <script src="../../assets/js/clean-url.js" defer></script>
+  </head>
+  <body class="author-site">
+    {{{{header}}}}
+
+    <main class="author-main">
+      <article class="book-page">
+        <aside class="book-page-cover" aria-label="Book cover">
+          <img src="{cover_src}" alt="{cover_alt}">
+        </aside>
+        <div class="book-page-copy">
+          <span>{series}</span>
+          <h1>{title}</h1>
+          <p class="book-page-date">{progress_label}</p>
+          <div class="book-page-blurb">
+          {blurb}
+          </div>{actions}
+        </div>
+      </article>
+    </main>
+
+    {{{{footer}}}}
+  </body>
+</html>

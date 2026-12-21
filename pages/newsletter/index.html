@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Newsletter | Pau Roca-Pardo</title>
+    <meta name="description" content="Subscribe for updates from Pau Roca-Pardo about fiction, language-building, research notes, and archive records.">
+    {{metadata}}
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    {{styles}}
+    <script src="../assets/js/clean-url.js" defer></script>
+  </head>
+  <body class="author-site">
+    {{header}}
+
+    <main class="author-main">
+      <section class="author-page-heading newsletter-heading">
+        <h1>Newsletter</h1>
+        <p>Updates on fiction, language-building, research notes, and new public records from the archive.</p>
+      </section>
+
+      <form class="newsletter-form" action="#" method="post">
+        <label for="newsletter-email">Email address</label>
+        <div>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit">Notify me</button>
+        </div>
+        <p data-form-note>Signup is not connected yet.</p>
+      </form>
+    </main>
+
+    {{footer}}
+    <script>
+      document.querySelector(".newsletter-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        event.currentTarget.querySelector("[data-form-note]").textContent =
+          "Thanks. This form is a placeholder until the newsletter service is connected.";
+      });
+    </script>
+  </body>
+</html>

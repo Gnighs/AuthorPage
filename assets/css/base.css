@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --site-width: 1320px;
+  --author-content-width: 1040px;
+  --bg: #07110f;
+  --panel: #101a17;
+  --panel-strong: #16241f;
+  --line: #2e4b41;
+  --line-bright: #6ecfb0;
+  --text: #e9f5ef;
+  --muted: #9ab0a7;
+  --amber: #d7a944;
+  --red: #d46d62;
+  --shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(110, 207, 176, 0.14), transparent 30rem),
+    linear-gradient(135deg, #07110f 0%, #101713 48%, #18150e 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.author-name:focus-visible,
+.archive-author-name:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: none;
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 4.35rem);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+h1 span {
+  display: inline;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at 50% -8rem, rgba(110, 207, 176, 0.16), transparent 20rem),
+      linear-gradient(135deg, #07110f 0%, #101713 58%, #17140e 100%);
+  }
+
+  .author-logo-mark,
+  .archive-logo-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  h1 {
+    max-width: 100%;
+    margin-bottom: 8px;
+    font-size: 1.72rem;
+    line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+}
