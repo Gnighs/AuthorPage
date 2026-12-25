@@ -148,6 +148,11 @@
   white-space: normal;
 }
 
+.station-header h1 span {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .header-copy {
   max-width: 980px;
   margin-bottom: 0;
