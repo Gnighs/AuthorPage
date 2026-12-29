@@ -85,32 +85,7 @@
     0 18px 34px rgba(74, 53, 24, 0.14),
     inset 0 0 0 8px rgba(255, 246, 216, 0.24),
     inset 0 0 34px rgba(103, 72, 28, 0.13);
-  background:
-    radial-gradient(circle at 18% 24%, rgba(151, 111, 48, 0.10) 0 1px, transparent 2px),
-    radial-gradient(circle at 78% 66%, rgba(151, 111, 48, 0.08) 0 1px, transparent 2px),
-    repeating-linear-gradient(8deg, rgba(126, 88, 35, 0.025) 0 1px, transparent 1px 5px),
-    linear-gradient(105deg, #eee0bd 0%, #f7edcf 48%, #e8d5aa 100%);
-}
-
-.book-map-canvas::before,
-.book-map-canvas::after {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  height: 12px;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(111, 78, 29, 0.18), transparent 65%);
-}
-
-.book-map-canvas::before {
-  top: 0;
-}
-
-.book-map-canvas::after {
-  bottom: 0;
-  transform: rotate(180deg);
+  background: #f7edcf url("../../img/parchment.webp?v=be4e04a8") center / 100% 100% no-repeat local;
 }
 
 .book-map-svg {

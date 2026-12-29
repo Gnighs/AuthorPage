@@ -110,3 +110,12 @@ h2 {
     font-size: 1.35rem;
   }
 }
+
+nav a.external { border-left: 1px solid currentColor; padding-left: 16px; }
+@media (max-width: 640px) {
+  body nav[aria-label="Primary navigation"] {
+    gap: 8px clamp(6px, 2.8vw, 16px);
+    font-size: clamp(.74rem, 3.45vw, .88rem);
+  }
+  nav a.external { padding-left: 2vw; }
+}

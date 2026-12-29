@@ -93,7 +93,7 @@ def render_page(html, route):
     if section != "oasl9" and not error:
         styles.append("assets/css/author.css")
     if section in ("index.html", "books"):
-        styles.append("books/assets/css/books.css")
+        styles.append("books/assets/css/books.css?v=be4e04a8")
     if section == "oasl9":
         styles.extend(["oasl9/assets/css/archive.css", "oasl9/assets/css/viewer.css"])
     links = "\n    ".join(f'<link rel="stylesheet" href="{root}{path}">' for path in styles)
